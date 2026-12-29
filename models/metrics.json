@@ -25,30 +25,30 @@
     "models": {
       "clean_baseline": {
         "clean": {
-          "accuracy": 0.9945,
-          "macro_f1": 0.9945,
+          "accuracy": 0.9964,
+          "macro_f1": 0.9964,
           "top3_accuracy": 1.0
         },
         "noisy": {
           "0.05": {
             "accuracy": 0.9869,
-            "accuracy_std": 0.0021,
-            "macro_f1": 0.9868
+            "accuracy_std": 0.0027,
+            "macro_f1": 0.9869
           },
           "0.10": {
-            "accuracy": 0.9644,
-            "accuracy_std": 0.0047,
-            "macro_f1": 0.9642
+            "accuracy": 0.9651,
+            "accuracy_std": 0.0045,
+            "macro_f1": 0.9649
           },
           "0.20": {
-            "accuracy": 0.8611,
-            "accuracy_std": 0.0128,
-            "macro_f1": 0.8605
+            "accuracy": 0.8618,
+            "accuracy_std": 0.0123,
+            "macro_f1": 0.8611
           },
           "0.35": {
             "accuracy": 0.6807,
-            "accuracy_std": 0.012,
-            "macro_f1": 0.6771
+            "accuracy_std": 0.015,
+            "macro_f1": 0.6769
           }
         },
         "per_class_f1": {
@@ -62,10 +62,10 @@
           "grapes": 1.0,
           "jute": 0.9804,
           "kidneybeans": 1.0,
-          "lentil": 0.9583,
+          "lentil": 0.9796,
           "maize": 1.0,
           "mango": 1.0,
-          "mothbeans": 0.9615,
+          "mothbeans": 0.9804,
           "mungbean": 1.0,
           "muskmelon": 1.0,
           "orange": 1.0,
@@ -84,9 +84,9 @@
         },
         "noisy": {
           "0.05": {
-            "accuracy": 0.9865,
-            "accuracy_std": 0.0041,
-            "macro_f1": 0.9865
+            "accuracy": 0.988,
+            "accuracy_std": 0.0025,
+            "macro_f1": 0.988
           },
           "0.10": {
             "accuracy": 0.9822,
@@ -95,13 +95,13 @@
           },
           "0.20": {
             "accuracy": 0.9345,
-            "accuracy_std": 0.0094,
-            "macro_f1": 0.9342
+            "accuracy_std": 0.0091,
+            "macro_f1": 0.9341
           },
           "0.35": {
-            "accuracy": 0.8058,
-            "accuracy_std": 0.014,
-            "macro_f1": 0.8034
+            "accuracy": 0.8051,
+            "accuracy_std": 0.0154,
+            "macro_f1": 0.8024
           }
         },
         "per_class_f1": {
