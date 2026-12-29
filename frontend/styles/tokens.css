@@ -1,0 +1,87 @@
+/* ==========================================================================
+   AgriVed design tokens
+   Single source of truth for colour, type, spacing and elevation.
+   ========================================================================== */
+
+:root {
+  /* Brand greens */
+  --green-900: #0c2a1a;
+  --green-800: #123c25;
+  --green-700: #166534;
+  --green-600: #15803d;
+  --green-500: #16a34a;
+  --green-400: #34c268;
+  --green-300: #86efac;
+  --green-100: #dcfce7;
+  --green-50: #f0fdf4;
+
+  /* Accents */
+  --lime-400: #a3e635;
+  --earth-600: #b45309;
+  --earth-500: #d97706;
+  --earth-100: #fef3c7;
+  --sky-600: #0284c7;
+  --sky-100: #e0f2fe;
+  --rose-600: #be123c;
+  --rose-100: #ffe4e6;
+
+  /* Neutrals */
+  --ink: #10231a;
+  --ink-soft: #24382c;
+  --muted: #566b60;
+  --muted-2: #7b8f84;
+  --line: #dfe9e1;
+  --line-strong: #c9d9cd;
+  --surface: #ffffff;
+  --surface-2: #f6faf6;
+  --surface-3: #eef5ee;
+  --bg: #f2f7f1;
+
+  /* Type */
+  --font-sans:
+    "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", "Noto Sans Devanagari",
+    "Noto Sans Tamil", Roboto, sans-serif;
+  --font-mono: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 2.875rem;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(12, 42, 26, 0.06);
+  --shadow-sm: 0 1px 3px rgba(12, 42, 26, 0.08), 0 1px 2px rgba(12, 42, 26, 0.04);
+  --shadow-md: 0 12px 28px -16px rgba(12, 42, 26, 0.28), 0 2px 6px rgba(12, 42, 26, 0.05);
+  --shadow-lg: 0 32px 60px -32px rgba(12, 42, 26, 0.35), 0 4px 12px rgba(12, 42, 26, 0.06);
+  --shadow-ring: 0 0 0 3px rgba(22, 163, 74, 0.18);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 420ms;
+
+  --header-h: 68px;
+  --max-w: 1240px;
+}

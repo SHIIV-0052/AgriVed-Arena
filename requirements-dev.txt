@@ -1,0 +1,10 @@
+# --- Training, evaluation and test tooling ---------------------------------
+-r requirements.txt
+
+pandas>=2.1,<3.0        # crop dataset handling
+pyarrow>=15.0           # Parquet reader for the PlantVillage maize subset
+pytest>=8.0             # unit + API tests
+httpx>=0.27             # TestClient transport
+black>=24.0             # Python formatting
+ruff>=0.5               # Python linting
+# Frontend formatting: `npx prettier --write frontend` (config in .prettierrc)

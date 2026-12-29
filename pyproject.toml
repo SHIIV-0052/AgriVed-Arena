@@ -1,0 +1,24 @@
+[project]
+name = "agrived"
+version = "1.0.0"
+description = "Noise-robust crop recommendation and cross-domain maize disease classification with multilingual advisories"
+requires-python = ">=3.11"
+
+[tool.black]
+line-length = 100
+target-version = ["py313"]
+extend-exclude = "models|data|.cache"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["models", "data", ".cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

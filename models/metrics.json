@@ -1,0 +1,492 @@
+{
+  "crop_recommendation": {
+    "dataset": {
+      "name": "Crop Recommendation Dataset (N-P-K, climate)",
+      "samples": 2200,
+      "classes": 22,
+      "train": 1650,
+      "test": 550
+    },
+    "protocol": {
+      "noise_model": "Gaussian probe noise, sigma = fraction of per-feature std",
+      "noise_levels": [
+        0.05,
+        0.1,
+        0.2,
+        0.35
+      ],
+      "repeats": 5,
+      "train_noise_range": [
+        0.02,
+        0.2
+      ],
+      "train_noise_replicas": 3
+    },
+    "models": {
+      "clean_baseline": {
+        "clean": {
+          "accuracy": 0.9945,
+          "macro_f1": 0.9945,
+          "top3_accuracy": 1.0
+        },
+        "noisy": {
+          "0.05": {
+            "accuracy": 0.9869,
+            "accuracy_std": 0.0021,
+            "macro_f1": 0.9868
+          },
+          "0.10": {
+            "accuracy": 0.9644,
+            "accuracy_std": 0.0047,
+            "macro_f1": 0.9642
+          },
+          "0.20": {
+            "accuracy": 0.8611,
+            "accuracy_std": 0.0128,
+            "macro_f1": 0.8605
+          },
+          "0.35": {
+            "accuracy": 0.6807,
+            "accuracy_std": 0.012,
+            "macro_f1": 0.6771
+          }
+        },
+        "per_class_f1": {
+          "apple": 1.0,
+          "banana": 1.0,
+          "blackgram": 1.0,
+          "chickpea": 1.0,
+          "coconut": 1.0,
+          "coffee": 1.0,
+          "cotton": 1.0,
+          "grapes": 1.0,
+          "jute": 0.9804,
+          "kidneybeans": 1.0,
+          "lentil": 0.9583,
+          "maize": 1.0,
+          "mango": 1.0,
+          "mothbeans": 0.9615,
+          "mungbean": 1.0,
+          "muskmelon": 1.0,
+          "orange": 1.0,
+          "papaya": 1.0,
+          "pigeonpeas": 1.0,
+          "pomegranate": 1.0,
+          "rice": 0.9796,
+          "watermelon": 1.0
+        }
+      },
+      "noise_robust_agrived": {
+        "clean": {
+          "accuracy": 0.9891,
+          "macro_f1": 0.9891,
+          "top3_accuracy": 1.0
+        },
+        "noisy": {
+          "0.05": {
+            "accuracy": 0.9865,
+            "accuracy_std": 0.0041,
+            "macro_f1": 0.9865
+          },
+          "0.10": {
+            "accuracy": 0.9822,
+            "accuracy_std": 0.006,
+            "macro_f1": 0.9821
+          },
+          "0.20": {
+            "accuracy": 0.9345,
+            "accuracy_std": 0.0094,
+            "macro_f1": 0.9342
+          },
+          "0.35": {
+            "accuracy": 0.8058,
+            "accuracy_std": 0.014,
+            "macro_f1": 0.8034
+          }
+        },
+        "per_class_f1": {
+          "apple": 1.0,
+          "banana": 1.0,
+          "blackgram": 1.0,
+          "chickpea": 1.0,
+          "coconut": 1.0,
+          "coffee": 1.0,
+          "cotton": 1.0,
+          "grapes": 1.0,
+          "jute": 0.9231,
+          "kidneybeans": 1.0,
+          "lentil": 0.9583,
+          "maize": 1.0,
+          "mango": 1.0,
+          "mothbeans": 0.9615,
+          "mungbean": 1.0,
+          "muskmelon": 1.0,
+          "orange": 1.0,
+          "papaya": 1.0,
+          "pigeonpeas": 1.0,
+          "pomegranate": 1.0,
+          "rice": 0.9167,
+          "watermelon": 1.0
+        }
+      }
+    },
+    "oom_threshold": 2.3404
+  },
+  "schema_version": "1.0.0",
+  "maize_disease": {
+    "dataset": {
+      "name": "PlantVillage maize subset (blight, common rust, gray leaf spot, healthy)",
+      "samples": 3350,
+      "per_class": {
+        "common_rust": 1031,
+        "gray_leaf_spot": 461,
+        "healthy": 937,
+        "northern_leaf_blight": 921
+      },
+      "train": 2512,
+      "test": 838
+    },
+    "protocol": {
+      "eval_variants": [
+        "clean",
+        "sensor_noise_low",
+        "sensor_noise_high",
+        "field_shift"
+      ],
+      "preprocessing_modes": [
+        "raw",
+        "normalised"
+      ],
+      "feature_version": "maize-hybrid-v1",
+      "descriptor_dim": 412,
+      "reference_mean_rgb": [
+        0.482767,
+        0.483137,
+        0.478986
+      ]
+    },
+    "models": {
+      "clean_baseline": {
+        "clean": {
+          "raw": {
+            "accuracy": 0.9189,
+            "macro_f1": 0.899,
+            "per_class_f1": {
+              "common_rust": 0.963,
+              "gray_leaf_spot": 0.7818,
+              "healthy": 0.9731,
+              "northern_leaf_blight": 0.8783
+            }
+          },
+          "normalised": {
+            "accuracy": 0.364,
+            "macro_f1": 0.2778,
+            "per_class_f1": {
+              "common_rust": 0.2591,
+              "gray_leaf_spot": 0.0155,
+              "healthy": 0.3852,
+              "northern_leaf_blight": 0.4512
+            }
+          }
+        },
+        "sensor_noise_low": {
+          "raw": {
+            "accuracy": 0.6408,
+            "macro_f1": 0.5258,
+            "per_class_f1": {
+              "common_rust": 0.7793,
+              "gray_leaf_spot": 0.1667,
+              "healthy": 0.4625,
+              "northern_leaf_blight": 0.6948
+            }
+          },
+          "normalised": {
+            "accuracy": 0.2804,
+            "macro_f1": 0.1095,
+            "per_class_f1": {
+              "common_rust": 0.0,
+              "gray_leaf_spot": 0.0,
+              "healthy": 0.438,
+              "northern_leaf_blight": 0.0
+            }
+          }
+        },
+        "sensor_noise_high": {
+          "raw": {
+            "accuracy": 0.5955,
+            "macro_f1": 0.5192,
+            "per_class_f1": {
+              "common_rust": 0.7925,
+              "gray_leaf_spot": 0.3842,
+              "healthy": 0.2847,
+              "northern_leaf_blight": 0.6154
+            }
+          },
+          "normalised": {
+            "accuracy": 0.2804,
+            "macro_f1": 0.1095,
+            "per_class_f1": {
+              "common_rust": 0.0,
+              "gray_leaf_spot": 0.0,
+              "healthy": 0.438,
+              "northern_leaf_blight": 0.0
+            }
+          }
+        },
+        "field_shift": {
+          "raw": {
+            "accuracy": 0.5239,
+            "macro_f1": 0.3953,
+            "per_class_f1": {
+              "common_rust": 0.7312,
+              "gray_leaf_spot": 0.0737,
+              "healthy": 0.1544,
+              "northern_leaf_blight": 0.6218
+            }
+          },
+          "normalised": {
+            "accuracy": 0.2852,
+            "macro_f1": 0.1249,
+            "per_class_f1": {
+              "common_rust": 0.0,
+              "gray_leaf_spot": 0.0,
+              "healthy": 0.4661,
+              "northern_leaf_blight": 0.0334
+            }
+          }
+        }
+      },
+      "noise_robust": {
+        "clean": {
+          "raw": {
+            "accuracy": 0.9105,
+            "macro_f1": 0.8901,
+            "per_class_f1": {
+              "common_rust": 0.9572,
+              "gray_leaf_spot": 0.7721,
+              "healthy": 0.971,
+              "northern_leaf_blight": 0.8602
+            }
+          },
+          "normalised": {
+            "accuracy": 0.4618,
+            "macro_f1": 0.385,
+            "per_class_f1": {
+              "common_rust": 0.6174,
+              "gray_leaf_spot": 0.0856,
+              "healthy": 0.303,
+              "northern_leaf_blight": 0.5338
+            }
+          }
+        },
+        "sensor_noise_low": {
+          "raw": {
+            "accuracy": 0.8317,
+            "macro_f1": 0.753,
+            "per_class_f1": {
+              "common_rust": 0.9391,
+              "gray_leaf_spot": 0.3432,
+              "healthy": 0.951,
+              "northern_leaf_blight": 0.7788
+            }
+          },
+          "normalised": {
+            "accuracy": 0.284,
+            "macro_f1": 0.1359,
+            "per_class_f1": {
+              "common_rust": 0.0,
+              "gray_leaf_spot": 0.0161,
+              "healthy": 0.5171,
+              "northern_leaf_blight": 0.0104
+            }
+          }
+        },
+        "sensor_noise_high": {
+          "raw": {
+            "accuracy": 0.8604,
+            "macro_f1": 0.8166,
+            "per_class_f1": {
+              "common_rust": 0.9349,
+              "gray_leaf_spot": 0.56,
+              "healthy": 0.9746,
+              "northern_leaf_blight": 0.7968
+            }
+          },
+          "normalised": {
+            "accuracy": 0.284,
+            "macro_f1": 0.1334,
+            "per_class_f1": {
+              "common_rust": 0.0,
+              "gray_leaf_spot": 0.0,
+              "healthy": 0.5182,
+              "northern_leaf_blight": 0.0152
+            }
+          }
+        },
+        "field_shift": {
+          "raw": {
+            "accuracy": 0.5286,
+            "macro_f1": 0.3805,
+            "per_class_f1": {
+              "common_rust": 0.8137,
+              "gray_leaf_spot": 0.0103,
+              "healthy": 0.0803,
+              "northern_leaf_blight": 0.6176
+            }
+          },
+          "normalised": {
+            "accuracy": 0.3007,
+            "macro_f1": 0.2063,
+            "per_class_f1": {
+              "common_rust": 0.0,
+              "gray_leaf_spot": 0.062,
+              "healthy": 0.551,
+              "northern_leaf_blight": 0.212
+            }
+          }
+        }
+      },
+      "agrived_proposed": {
+        "clean": {
+          "raw": {
+            "accuracy": 0.8747,
+            "macro_f1": 0.8447,
+            "per_class_f1": {
+              "common_rust": 0.9543,
+              "gray_leaf_spot": 0.673,
+              "healthy": 0.9371,
+              "northern_leaf_blight": 0.8145
+            }
+          },
+          "normalised": {
+            "accuracy": 0.864,
+            "macro_f1": 0.8335,
+            "per_class_f1": {
+              "common_rust": 0.9537,
+              "gray_leaf_spot": 0.6577,
+              "healthy": 0.9314,
+              "northern_leaf_blight": 0.7912
+            }
+          }
+        },
+        "sensor_noise_low": {
+          "raw": {
+            "accuracy": 0.8258,
+            "macro_f1": 0.7118,
+            "per_class_f1": {
+              "common_rust": 0.9482,
+              "gray_leaf_spot": 0.1739,
+              "healthy": 0.9639,
+              "northern_leaf_blight": 0.7611
+            }
+          },
+          "normalised": {
+            "accuracy": 0.6909,
+            "macro_f1": 0.5965,
+            "per_class_f1": {
+              "common_rust": 0.8917,
+              "gray_leaf_spot": 0.1103,
+              "healthy": 0.7596,
+              "northern_leaf_blight": 0.6244
+            }
+          }
+        },
+        "sensor_noise_high": {
+          "raw": {
+            "accuracy": 0.8556,
+            "macro_f1": 0.7846,
+            "per_class_f1": {
+              "common_rust": 0.9488,
+              "gray_leaf_spot": 0.4331,
+              "healthy": 0.9648,
+              "northern_leaf_blight": 0.7917
+            }
+          },
+          "normalised": {
+            "accuracy": 0.7685,
+            "macro_f1": 0.6824,
+            "per_class_f1": {
+              "common_rust": 0.8992,
+              "gray_leaf_spot": 0.2657,
+              "healthy": 0.868,
+              "northern_leaf_blight": 0.6966
+            }
+          }
+        },
+        "field_shift": {
+          "raw": {
+            "accuracy": 0.5668,
+            "macro_f1": 0.4314,
+            "per_class_f1": {
+              "common_rust": 0.8634,
+              "gray_leaf_spot": 0.0132,
+              "healthy": 0.2583,
+              "northern_leaf_blight": 0.5909
+            }
+          },
+          "normalised": {
+            "accuracy": 0.7136,
+            "macro_f1": 0.5822,
+            "per_class_f1": {
+              "common_rust": 0.928,
+              "gray_leaf_spot": 0.0,
+              "healthy": 0.7804,
+              "northern_leaf_blight": 0.6203
+            }
+          }
+        }
+      }
+    },
+    "headline": {
+      "clean_accuracy": {
+        "clean_baseline": 0.9189,
+        "agrived_proposed": 0.864
+      },
+      "mean_accuracy_under_shift": {
+        "clean_baseline": 0.5867,
+        "noise_robust": 0.7402,
+        "agrived_proposed": 0.7243
+      },
+      "field_shift_accuracy": {
+        "clean_baseline_raw": 0.5239,
+        "noise_robust_raw": 0.5286,
+        "agrived_proposed_normalised": 0.7136
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "common_rust",
+        "gray_leaf_spot",
+        "healthy",
+        "northern_leaf_blight"
+      ],
+      "matrix": [
+        [
+          247,
+          2,
+          4,
+          5
+        ],
+        [
+          4,
+          73,
+          5,
+          33
+        ],
+        [
+          2,
+          2,
+          224,
+          7
+        ],
+        [
+          7,
+          30,
+          13,
+          180
+        ]
+      ],
+      "note": "AgriVed production model, clean test data, normalised mode."
+    }
+  }
+}

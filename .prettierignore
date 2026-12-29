@@ -1,0 +1,11 @@
+# Generated or binary artefacts are never formatted
+models/
+data/
+docs/results.md
+*.py
+*.joblib
+*.parquet
+*.csv
+.cache/
+.venv/
+node_modules/
