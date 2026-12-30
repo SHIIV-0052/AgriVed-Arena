@@ -30,6 +30,7 @@ const STRINGS = {
     },
     brand: { tagline: "Multilingual agricultural decision support" },
     lang: { label: "Interface language" },
+    theme: { dark: "Switch to dark theme", light: "Switch to light theme" },
     crop: {
       kicker: "Module 01",
       title: "Crop recommendation",
@@ -287,6 +288,7 @@ const STRINGS = {
       language: "भाषा",
       of: "में से",
     },
+    theme: { dark: "à¤¡à¤¾à¤°à¥à¤• à¤¥à¥€à¤® à¤šà¤¾à¤²à¥‚ à¤•à¤°à¥‡à¤‚", light: "à¤²à¤¾à¤‡à¤Ÿ à¤¥à¥€à¤® à¤šà¤¾à¤²à¥‚ à¤•à¤°à¥‡à¤‚" },
     footer: {
       aboutTitle: "AgriVed के बारे में",
       about:
@@ -433,6 +435,7 @@ const STRINGS = {
       language: "மொழி",
       of: "இல்",
     },
+    theme: { dark: "இருண்ட தோற்றத்துக்கு மாறவும்", light: "வெளிர் தோற்றத்துக்கு மாறவும்" },
     footer: {
       aboutTitle: "AgriVed பற்றி",
       about:

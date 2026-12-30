@@ -29,6 +29,32 @@ function initLanguageSwitch() {
   select.addEventListener("change", () => setLanguage(select.value));
 }
 
+function initThemeSwitch() {
+  const button = qs("#theme-toggle");
+  if (!button) return;
+
+  const paint = () => {
+    const dark = document.documentElement.dataset.theme === "dark";
+    const label = t(state.lang, dark ? "theme.light" : "theme.dark");
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    button.setAttribute("aria-pressed", String(dark));
+  };
+
+  paint();
+  window.addEventListener("agrived:language-change", paint);
+  button.addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme !== "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    try {
+      window.localStorage.setItem("agrived.theme", dark ? "dark" : "light");
+    } catch {
+      /* Theme still changes for this page when storage is blocked. */
+    }
+    paint();
+  });
+}
+
 const TAB_TITLES = { crop: "nav.crop", disease: "nav.disease", model: "nav.model" };
 
 /** Keep the browser tab title in sync with the active module and language. */
@@ -119,6 +145,7 @@ subscribe((current, changed) => {
     renderDiseaseResult();
     relabelModelCard();
     updateDocumentTitle(current.tab, current.lang);
+    window.dispatchEvent(new Event("agrived:language-change"));
     const zone = qs("#leaf-dropzone");
     if (zone) {
       const submit = qs("#leaf-submit");
@@ -133,16 +160,13 @@ subscribe((current, changed) => {
 /* --------------------------------------------------------------------- boot */
 async function boot() {
   initLanguageSwitch();
+  initThemeSwitch();
   initTabs();
   initialRender();
 
   try {
-    const [appInfo, health] = await Promise.all([api.appInfo(), api.health()]);
+    const appInfo = await api.appInfo();
     update({ appInfo, ready: true });
-    const stamp = qs("#build-stamp");
-    if (stamp) {
-      stamp.textContent = `${appInfo.name} v${appInfo.version} · ${health.models?.crop_model?.size_mb ?? "—"} MB crop model`;
-    }
   } catch (error) {
     toast(error?.message ?? String(error), { type: "error" });
   }
